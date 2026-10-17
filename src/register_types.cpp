@@ -1,10 +1,16 @@
 #include "register_types.h"
 
-#include "behavior_node_base.h"
-
+//Required
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
+
+//My includes Include 
+#include "behavior_node_base.h"
+#include "flock_agent_3d.h"
+#include "flock_behavior_server_3d.h"
+#include "godot_cpp/core/class_db.hpp"
+
 
 using namespace godot;
 
@@ -14,6 +20,9 @@ void initialize_flocking_agents_module(ModuleInitializationLevel p_level){
     }
 
     GDREGISTER_CLASS(BehaviorNodeBase);
+    GDREGISTER_CLASS(FlockAgent3D);
+    GDREGISTER_CLASS(FlockBehaviorServer3D);
+    GDREGISTER_ABSTRACT_CLASS(BehaviorNodeBase)
 }
 
 void uninitialize_flocking_agents_module(ModuleInitializationLevel p_level){
