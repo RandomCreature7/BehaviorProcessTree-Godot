@@ -8,8 +8,8 @@
 /project/bin/*.a
 !project/bin/*.gdextension
 
-#Ignore Addon dlls
-/my-gd-extension/addons/*.dll
+#Ignore dlls
+*.dll
 
 # Ignore scons database
 .sconsign*.dblite

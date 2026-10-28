@@ -4,5 +4,5 @@
 
 using namespace godot;
 
-void initialize_flocking_agents_module(ModuleInitializationLevel p_level);
-void uninitialize_flocking_agents_module(ModuleInitializationLevel p_level);
+void initialize_behavior_process_module(ModuleInitializationLevel p_level);
+void uninitialize_behavior_process_module(ModuleInitializationLevel p_level);
