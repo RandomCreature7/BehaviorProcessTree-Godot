@@ -1,3 +1,3 @@
-# FlockAgent3D
+# BehaviorProcessTree
 
-### A Godot GDExtension add-on implementing flocking agents with node based behaviors
+### A Godot GDExtension implementing node based behaviors trees
