@@ -9,11 +9,11 @@ func _ready() -> void:
 
 func _on_target_enter_range(body: Node3D)->void:
 	bodies.append(body)
-	print("Area Entered: ", body)
+	#print("Area Entered: ", body)
 
 func _on_target_exit_range(body: Node3D)->void:
 	bodies.erase(body)
-	print("Area Exited: ", body)
+	#print("Area Exited: ", body)
 
 func get_target()->Node3D:
 	if(!bodies.is_empty()):

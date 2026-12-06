@@ -1,6 +1,6 @@
 extends Area3D
 
-@export var speed: float = 10
+@export var speed: float = 5
 @export var move_points: Array[Node3D]
 var active_point: Node3D
 var index: int = 0

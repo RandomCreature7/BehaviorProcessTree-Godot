@@ -1,37 +1,58 @@
 #include "behavior_node_data.h"
 #include "bni/behavior_node_instance_base.h"
-
 #include <godot_cpp/classes/global_constants.hpp>
 #include <godot_cpp/core/class_db.hpp>
 
 using namespace godot;
 
 void BehaviorNodeData::_bind_methods(){
+
+    //-------------------StateName----------------
     ClassDB::bind_method(
-        D_METHOD("set_test_text", "text"),
-        &BehaviorNodeData::set_test_text
+        D_METHOD("set_state_name", "name"),
+        &BehaviorNodeData::set_state_name
     );
 
     ClassDB::bind_method(
-        D_METHOD("get_test_text"),
-        &BehaviorNodeData::get_test_text
+        D_METHOD("get_state_name"),
+        &BehaviorNodeData::get_state_name
     );
 
     ADD_PROPERTY(
-        PropertyInfo(Variant::STRING, "test_text", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT),
-        "set_test_text",
-        "get_test_text"
+        PropertyInfo(Variant::STRING_NAME, "state_name", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT),
+        "set_state_name",
+        "get_state_name"
+    );
+    //---------------------------------------------
+
+    //-------------------Initialise--------------------
+    ClassDB::bind_method(
+        D_METHOD("set_use_extended_init", "value"), 
+        &BehaviorNodeData::set_use_extended_init
     );
 
-    //Process Function
+    ClassDB::bind_method(
+        D_METHOD("get_use_extended_init"), 
+        &BehaviorNodeData::get_use_extended_init
+    );
+
+    ADD_PROPERTY(
+        PropertyInfo(Variant::BOOL, "use_extended_init", PROPERTY_HINT_NONE),
+        "set_use_extended_init",
+        "get_use_extended_init"
+    );
+
+    GDVIRTUAL_BIND(extended_init, "context", "storage");
+    //-------------------------------------------------
+
+    //----------------Process Function--------------
     ClassDB::bind_method(
         D_METHOD("process_function", "context", "storage"),
         &BehaviorNodeData::process_function
     );
     
-    //Virtual Method
+    //------------Virtual process function------------
     GDVIRTUAL_BIND(_virtual_process_function, "context", "storage");
-
 
     ClassDB::bind_method(
         D_METHOD("set_use_virtual_process_func", "value"),
@@ -48,6 +69,25 @@ void BehaviorNodeData::_bind_methods(){
         "set_use_virtual_process_func",
         "get_use_virtual_process_func"
     );
+
+    //------------Virtual condition function------------
+    GDVIRTUAL_BIND(_virtual_condition_function, "context", "storage");
+
+    ClassDB::bind_method(
+        D_METHOD("set_use_virtual_condition_func", "value"),
+        &BehaviorNodeData::set_use_virtual_condition_func
+    );
+
+    ClassDB::bind_method(
+        D_METHOD("get_use_virtual_condition_func"),
+        &BehaviorNodeData::get_use_virtual_condition_func
+    );
+
+    ADD_PROPERTY(
+        PropertyInfo(Variant::BOOL, "use_virtual_condition_func", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_DEFAULT),
+        "set_use_virtual_condition_func",
+        "get_use_virtual_condition_func"
+    );
 }
 
 //NOTE: How to create callables from C++ :steamhappy:
@@ -55,33 +95,53 @@ void BehaviorNodeData::_bind_methods(){
 
 #pragma region Construct/Destruct
 BehaviorNodeData::BehaviorNodeData(){
-    
 }
 
 BehaviorNodeData::~BehaviorNodeData(){
-
 }
 #pragma endregion Construct/Destruct
 
-#pragma region get/set test text
-void BehaviorNodeData::set_test_text(const String& text){
-    test_text = text;
+
+
+#pragma region Initialise 
+void BehaviorNodeData::set_use_extended_init(bool value){
+    use_extended_init = value;
 }
 
-String BehaviorNodeData::get_test_text(){
-    return test_text;
+bool BehaviorNodeData::get_use_extended_init(){
+    return use_extended_init;
 }
-#pragma endregion get/set test text
 
-#pragma region Static Process
-void BehaviorNodeData::process_function(Array context, Array storage){
+void BehaviorNodeData::extended_init_wrapper(ContextType context, StorageType storage){
+    GDVIRTUAL_CALL(extended_init, context, storage);
+}
+#pragma endregion Initialise
+
+#pragma region State Name
+void BehaviorNodeData::set_state_name(const StringName& name){
+    state_name = name;
+}
+//void BehaviorNodeData::set_state_name(const String& name){
+//    state_name = name;}
+
+StringName BehaviorNodeData::get_state_name(){
+    return state_name;
+}
+#pragma endregion State Name
+
+#pragma region Process
+bool BehaviorNodeData::process_function(ContextType context, StorageType storage){
+    //If condition fails, Dont process
+    if(!condition_function(context, storage)) return false;
+
+    //Otherwise Select mode and Process
     if(use_virtual_process_func){
-        GDVIRTUAL_CALL(_virtual_process_function, context, storage);
+        GDVIRTUAL_CALL(_virtual_process_function, context, storage);        
     }
-    else
-    {
-        UtilityFunctions::print(test_text, " - ", context.size(), " - ", storage.size());
+    else{
+        
     }
+    return true;
 }
 
 void BehaviorNodeData::set_use_virtual_process_func(bool value){
@@ -91,4 +151,26 @@ bool BehaviorNodeData::get_use_virtual_process_func(){
     return use_virtual_process_func;
 }
 
-#pragma endregion Static Process
+#pragma endregion Process
+
+#pragma region Condition
+bool BehaviorNodeData::condition_function(ContextType context, StorageType storage){
+    if(use_virtual_condition_func){
+        bool ret = false;
+        GDVIRTUAL_CALL(_virtual_condition_function, context, storage, ret);
+        Object::cast_to<BehaviorNodeInstanceBase>(context[0])->state = ret;
+        return ret;
+    }
+    else{
+        Object::cast_to<BehaviorNodeInstanceBase>(context[0])->state = true;
+        return true;
+    }
+}
+
+void BehaviorNodeData::set_use_virtual_condition_func(bool value){
+    use_virtual_condition_func = value;
+}
+bool BehaviorNodeData::get_use_virtual_condition_func(){
+    return use_virtual_condition_func;
+}
+#pragma endregion Condition

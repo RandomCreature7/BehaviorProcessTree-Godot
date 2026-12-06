@@ -6,8 +6,7 @@
 #include <godot_cpp/godot.hpp>
 
 //My includes Include 
-#include "bni/behavior_node_multi.h"
-#include "bni/behavior_node_sequential.h"
+#include "bni/behavior_node_split.h"
 #include "bni/behavior_node_single.h"
 #include "godot_cpp/core/class_db.hpp"
 
@@ -27,13 +26,12 @@ void initialize_behavior_process_module(ModuleInitializationLevel p_level){
     //Master Class
     GDREGISTER_ABSTRACT_CLASS(BehaviorNodeInstanceBase)
     
-    //Single Data
+    //Single Data Single Output
     GDREGISTER_CLASS(BehaviorNodeSingle);
     
-    //Multiple Data
-    GDREGISTER_ABSTRACT_CLASS(BehaviorNodeMulti);
-    GDREGISTER_CLASS(BehaviorNodeSequential);
-
+    //Single Data Multiple Output
+    GDREGISTER_CLASS(BehaviorNodeSplit);
+    
     //Tree
     GDREGISTER_CLASS(BehaviorProcessTree);
 }
