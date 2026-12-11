@@ -1,0 +1,200 @@
+[gd_scene format=3 uid="uid://wq7r132k8ffg"]
+
+[ext_resource type="Script" uid="uid://be67ics8hvpvy" path="res://Asset (Scripts)/ActiveTest/SimpleCharacter/SimpleCharacter.gd" id="1_tkicl"]
+[ext_resource type="Script" uid="uid://cr5h4854hoiw4" path="res://Asset (Scripts)/ActiveTest/SimpleCharacter/detection_component.gd" id="2_bmdal"]
+[ext_resource type="Script" uid="uid://dquj5xjdmsvuh" path="res://Asset (Scripts)/ActiveTest/ChasingChar/ChasingCharBHT.gd" id="3_tkicl"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8vrlf"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1vivr"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_1vivr"]
+radius = 10.0
+
+[node name="ChasingChar" type="CharacterBody3D" unique_id=123164150 node_paths=PackedStringArray("detection_comp", "nav_agent", "wander_change_timer", "reset_chase_delay", "satisfy_delay")]
+script = ExtResource("1_tkicl")
+detection_comp = NodePath("DetectionComponent")
+nav_agent = NodePath("NavigationAgent3D")
+wander_change_timer = NodePath("Wander")
+reset_chase_delay = NodePath("ResetChase")
+satisfy_delay = NodePath("SatisfyDelay")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=493799444]
+mesh = SubResource("CapsuleMesh_8vrlf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=580990029]
+shape = SubResource("CapsuleShape3D_1vivr")
+
+[node name="DetectionComponent" type="Area3D" parent="." unique_id=1514044720]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("2_bmdal")
+metadata/_custom_type_script = "uid://cr5h4854hoiw4"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionComponent" unique_id=2080512323]
+shape = SubResource("SphereShape3D_1vivr")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1357118963]
+
+[node name="Wander" type="Timer" parent="." unique_id=506761938]
+
+[node name="ResetChase" type="Timer" parent="." unique_id=2024052771]
+
+[node name="SatisfyDelay" type="Timer" parent="." unique_id=1661215917]
+
+[node name="ChasingCharBHT" type="BehaviorProcessTree" parent="." unique_id=1900017582]
+data_storage = Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": Object(BehaviorProcessTree,"step_process_mode":0,"initialised":false,"data_storage":Dictionary[StringName, Variant]({
+&"PROCESS_TREE_KEY": null
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+}),"unique_name_in_owner":false,"process_mode":0,"process_priority":0,"process_physics_priority":0,"process_thread_group":0,"physics_interpolation_mode":0,"auto_translate_mode":0,"editor_description":"","script":ExtResource("3_tkicl"),"metadata/_custom_type_script":"uid://dquj5xjdmsvuh")
+
+})
+script = ExtResource("3_tkicl")
+metadata/_custom_type_script = "uid://dquj5xjdmsvuh"

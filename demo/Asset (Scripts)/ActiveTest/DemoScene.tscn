@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://1wtmupqwld4x"]
+
+[ext_resource type="PackedScene" uid="uid://wq7r132k8ffg" path="res://Asset (Scripts)/ActiveTest/Scenes/ChasingChar.tscn" id="1_uq2yj"]
+[ext_resource type="Script" uid="uid://ctb3lqlgtnx0e" path="res://Asset (Scripts)/ActiveTest/MoveTarget.gd" id="3_xetc1"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_xetc1"]
+sky_top_color = Color(0.5711847, 0.64083296, 0.73390317, 1)
+sky_horizon_color = Color(0.8900516, 0.8988434, 0.91241455, 1)
+ground_bottom_color = Color(0.22614959, 0.19166878, 0.15288296, 1)
+ground_horizon_color = Color(0.8900516, 0.8988434, 0.91241455, 1)
+
+[sub_resource type="Sky" id="Sky_wf60l"]
+sky_material = SubResource("ProceduralSkyMaterial_xetc1")
+
+[sub_resource type="Environment" id="Environment_juerm"]
+background_mode = 2
+sky = SubResource("Sky_wf60l")
+tonemap_mode = 2
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_1vivr"]
+vertices = PackedVector3Array(-24.5, 0.75, -24.5, -24.5, 0.75, 24.5, 24.5, 0.75, 24.5, 24.5, 0.75, -24.5)
+polygons = [PackedInt32Array(3, 2, 0), PackedInt32Array(0, 2, 1)]
+geometry_collision_mask = 4294901761
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_ihxwn"]
+data = PackedVector3Array(-10, -0.25, 10, -10, -0.25, -10, -10, 0.25, -10, 10, -0.25, -10, -10, -0.25, -10, -10, -0.25, 10, -10, 0.25, -10, -10, -0.25, -10, 10, -0.25, -10, -10, 0.25, -10, -10, 0.25, 10, -10, -0.25, 10, -10, -0.25, 10, -10, 0.25, 10, 10, 0.25, 10, 10, 0.25, 10, -10, 0.25, 10, -10, 0.25, -10, -10, -0.25, 10, 10, -0.25, 10, 10, -0.25, -10, 10, 0.25, 10, 10, -0.25, 10, -10, -0.25, 10, 10, -0.25, -10, 10, -0.25, 10, 10, 0.25, 10, 10, -0.25, -10, 10, 0.25, -10, -10, 0.25, -10, -10, 0.25, -10, 10, 0.25, -10, 10, 0.25, 10, 10, 0.25, 10, 10, 0.25, -10, 10, -0.25, -10)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_8vrlf"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_1vivr"]
+radius = 0.45
+height = 0.9
+
+[node name="Root" type="Node3D" unique_id=347203009]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1041048341]
+environment = SubResource("Environment_juerm")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2089236755]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+light_energy = 0.4
+shadow_enabled = true
+directional_shadow_max_distance = 32.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=615711391]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+navigation_mesh = SubResource("NavigationMesh_1vivr")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="NavigationRegion3D" unique_id=1615497180]
+use_collision = true
+size = Vector3(50, 0.5, 50)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="NavigationRegion3D" unique_id=542028790]
+
+[node name="CSGBakedCollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/StaticBody3D" unique_id=618865986]
+shape = SubResource("ConcavePolygonShape3D_ihxwn")
+debug_color = Color(0, 0.6, 0.69803923, 0)
+debug_fill = false
+
+[node name="ChasingChar" parent="." unique_id=123164150 instance=ExtResource("1_uq2yj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="Target" type="Area3D" parent="." unique_id=1514149230 node_paths=PackedStringArray("move_points")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.5, 1, -11.6)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("3_xetc1")
+speed = 10.0
+move_points = [NodePath("../Point1"), NodePath("../Point2"), NodePath("../Point21"), NodePath("../Point3"), NodePath("../Point4"), NodePath("../Point5")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Target" unique_id=264548796]
+shape = SubResource("SphereShape3D_8vrlf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Target" unique_id=2100748315]
+mesh = SubResource("SphereMesh_1vivr")
+
+[node name="Point1" type="Node3D" parent="." unique_id=16498469]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -6.4169593, 1, -6.2867093)
+
+[node name="Point2" type="Node3D" parent="." unique_id=269677430]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -6.3314, 1, 6.385351)
+
+[node name="Point21" type="Node3D" parent="." unique_id=2015477699]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0.002155304, 1, 13.861599)
+
+[node name="Point3" type="Node3D" parent="." unique_id=577622578]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 5.972258, 1, 6.102508)
+
+[node name="Point4" type="Node3D" parent="." unique_id=265728111]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 6.255101, 1, -6.20115)
+
+[node name="Point5" type="Node3D" parent="." unique_id=1567287559]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0.7531543, 1, -16.049152)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1107671103]
+transform = Transform3D(-0.0043605864, 0.33521128, -0.94213283, 0, 0.94214183, 0.33521447, 0.99999046, 0.0014617316, -0.0041082907, -40.926407, 10.706524, 1.4641587)
+fov = 50.0

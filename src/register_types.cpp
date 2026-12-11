@@ -1,34 +1,54 @@
 #include "register_types.h"
 
-#include "behavior_node_base.h"
-
+//Required
 #include <gdextension_interface.h>
 #include <godot_cpp/core/defs.hpp>
 #include <godot_cpp/godot.hpp>
 
+//My includes Include 
+#include "bni/behavior_node_split.h"
+#include "bni/behavior_node_single.h"
+#include "godot_cpp/core/class_db.hpp"
+
+#include "behavior_node_data.h"
+#include "bni/behavior_node_instance_base.h"
+#include "behavior_process_tree.h"
+
 using namespace godot;
 
-void initialize_flocking_agents_module(ModuleInitializationLevel p_level){
+void initialize_behavior_process_module(ModuleInitializationLevel p_level){
     if(p_level != MODULE_INITIALIZATION_LEVEL_SCENE){
         return;
     }
-
-    GDREGISTER_CLASS(BehaviorNodeBase);
+    //Data
+    GDREGISTER_CLASS(BehaviorNodeData);
+    
+    //Master Class
+    GDREGISTER_ABSTRACT_CLASS(BehaviorNodeInstanceBase)
+    
+    //Single Data Single Output
+    GDREGISTER_CLASS(BehaviorNodeSingle);
+    
+    //Single Data Multiple Output
+    GDREGISTER_CLASS(BehaviorNodeSplit);
+    
+    //Tree
+    GDREGISTER_CLASS(BehaviorProcessTree);
 }
 
-void uninitialize_flocking_agents_module(ModuleInitializationLevel p_level){
+void uninitialize_behavior_process_module(ModuleInitializationLevel p_level){
     if(p_level != MODULE_INITIALIZATION_LEVEL_SCENE){
         return;
     }
 }
 
 extern "C" {
-    GDExtensionBool GDE_EXPORT flocking_agents_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, const GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization)
+    GDExtensionBool GDE_EXPORT behavior_process_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, const GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization)
     {
         godot::GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library, r_initialization);
 
-        init_obj.register_initializer(initialize_flocking_agents_module);
-        init_obj.register_terminator(uninitialize_flocking_agents_module);
+        init_obj.register_initializer(initialize_behavior_process_module);
+        init_obj.register_terminator(uninitialize_behavior_process_module);
         init_obj.set_minimum_library_initialization_level(MODULE_INITIALIZATION_LEVEL_SCENE);
 
         return init_obj.init();
